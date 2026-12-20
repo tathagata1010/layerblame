@@ -1,0 +1,14 @@
+{
+  "name": "layerblame",
+  "version": "0.1.0",
+  "description": "Git blame for Docker layers: find out which Dockerfile line keeps breaking your build cache, and what fixing it would save.",
+  "type": "module",
+  "bin": { "layerblame": "bin/layerblame.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=18.3" },
+  "scripts": { "test": "node --test test/unit.test.js", "test:docker": "node --test test/docker.test.js" },
+  "keywords": ["docker", "dockerfile", "build-cache", "buildkit", "cache-miss", "ci", "dockerignore", "cli"],
+  "repository": { "type": "git", "url": "git+https://github.com/tathagata1010/layerblame.git" },
+  "author": "Tathagata Nandi",
+  "license": "MIT"
+}
