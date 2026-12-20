@@ -94,6 +94,7 @@ The rules are checked against real `docker build` runs in [test/docker.test.js](
 - **It uses today's Dockerfile for every commit.** The question it answers is "how does the file I have now behave?", not "what happened in March?".
 - **It assumes one build per commit.** If you build less often, each build sees more changes, so real rates are higher.
 - **`≤` means at most.** When a step copies from another stage, Docker compares the files. If the stage reran but produced the same output, the step is still reused.
+- **`COPY --link` can look wrong in Docker's log.** When an earlier step changes, Docker reuses the copied files and only relinks them, but its log shows the step as run again. layerblame reports it as cached.
 - **Base image updates and expired caches aren't counted.** Git doesn't know about them.
 - **Generated files aren't counted.** If `dist/` or `node_modules/` is in your folder but not in git or `.dockerignore`, it can break the cache on your machine in ways git can't show.
 - **Suggestions are suggestions.** Test the build after each one.
