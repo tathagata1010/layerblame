@@ -6,7 +6,7 @@
 npx github:tathagata1010/layerblame
 ```
 
-Run it inside any git repository with a Dockerfile. It needs Node 18.3 or later. It doesn't need Docker, an account, a config file or a previous build.
+Run it inside any git repository with a Dockerfile. It needs Node 18.3 or later and git. It doesn't need Docker, an account, a config file or a previous build.
 
 ## What you get
 
@@ -79,6 +79,7 @@ The job fails if any `RUN` step would have rerun in more than 60% of recent comm
 | `--build-arg <k=v>` | Build argument. Can be repeated |
 | `--max <percent>` | Exit with code 1 if a `RUN` step reruns more often than this |
 | `--json` | Machine-readable output |
+| `-v, --version` | Show the version |
 
 ## How it works
 

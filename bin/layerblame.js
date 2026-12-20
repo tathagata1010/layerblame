@@ -21,6 +21,7 @@ Options
       --build-arg <k=v>     build argument, can be repeated
       --max <percent>       exit with code 1 if a RUN step reruns more often than this
       --json                print the result as JSON
+  -v, --version             show the version
   -h, --help                show this help
 `;
 
@@ -35,12 +36,13 @@ function main() {
       allowPositionals: true,
       options: {
         file: { type: 'string', short: 'f' }, commits: { type: 'string', short: 'n', default: '100' }, since: { type: 'string' }, target: { type: 'string' },
-        'build-arg': { type: 'string', multiple: true, default: [] }, max: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }
+        'build-arg': { type: 'string', multiple: true, default: [] }, max: { type: 'string' }, json: { type: 'boolean' }, version: { type: 'boolean', short: 'v' }, help: { type: 'boolean', short: 'h' }
       }
     });
   } catch (e) { stop(e.message.split('. ')[0] + '. Run layerblame --help to see the options.'); }
   const opt = o.values;
   if (opt.help) return console.log(HELP);
+  if (opt.version) return console.log(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
 
   const context = resolve(o.positionals[0] || '.');
   if (!existsSync(context)) stop(`The folder ${context} doesn't exist.`);

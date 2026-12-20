@@ -6,9 +6,15 @@
   "bin": { "layerblame": "bin/layerblame.js" },
   "files": ["bin", "src"],
   "engines": { "node": ">=18.3" },
-  "scripts": { "test": "node --test test/unit.test.js", "test:docker": "node --test test/docker.test.js" },
+  "scripts": {
+    "test": "node --test test/unit.test.js test/cli.test.js",
+    "test:docker": "node --test test/docker.test.js",
+    "prepublishOnly": "npm test"
+  },
   "keywords": ["docker", "dockerfile", "build-cache", "buildkit", "cache-miss", "ci", "dockerignore", "cli"],
   "repository": { "type": "git", "url": "git+https://github.com/tathagata1010/layerblame.git" },
-  "author": "Tathagata Nandi",
+  "homepage": "https://github.com/tathagata1010/layerblame#readme",
+  "bugs": { "url": "https://github.com/tathagata1010/layerblame/issues" },
+  "author": "Tathagata Nandi (https://tathagata-nandi.pages.dev)",
   "license": "MIT"
 }
