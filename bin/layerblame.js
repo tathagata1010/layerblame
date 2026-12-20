@@ -78,7 +78,8 @@ function main() {
     ].filter(Boolean));
     const moved = git(top, 'rev-parse', 'HEAD').trim() !== from;
     if (atTop && (moved || files.length)) files.push('.git/');
-    const old = p => { try { return git(top, 'show', from + ':' + relative(top, p).replaceAll('\\', '/')); } catch { return ''; } };
+    // Git says where the file is. Comparing paths here fails when a folder has two names, such as a link or a short Windows name.
+    const old = p => { try { return git(top, 'show', from + ':' + git(dirname(p), 'rev-parse', '--show-prefix').trim() + basename(p)); } catch { return ''; } };
     const oldText = old(file);
     const diff = oldText ? changedSteps(build(oldText, old(ignorePath)), m) : { sigs: new Set(m.steps), bases: new Set() };
     const hit = rebuilt(m, files, diff);

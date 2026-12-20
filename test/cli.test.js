@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +34,14 @@ test('--since sees uncommitted and untracked files', () => {
   put('new.txt', 'x');
   const { out } = run('--since', 'HEAD'); rmSync(join(dir, 'new.txt'));
   assert.match(out, /COPY \. \. +rebuild +new\.txt/); assert.match(out, /3 of 3 steps rebuild/);
+});
+test('--since works when the folder is reached through a link or another name', () => {
+  const link = dir + '-link';
+  symlinkSync(dir, link, 'junction');
+  try {
+    const r = spawnSync('node', [CLI, '--since', 'HEAD', link], { cwd: tmpdir(), encoding: 'utf8', env });
+    assert.match(r.stdout, /Every step stays cached/, r.stdout + r.stderr);
+  } finally { unlinkSync(link); }
 });
 test('--max sets the exit code', () => { assert.equal(run('--max', '50').code, 1); assert.equal(run('--max', '100').code, 0); });
 test('mistakes get a clear message and exit code 2', () => {
